@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чай · памятка · by pako</title>
+<style>
+  :root{--bg:#0b0b0b;--bg2:#131313;--bg3:#1a1a1a;--ink:#f3f1ec;--muted:#807a70;--line:#242424;--line2:#333;--gold:#cdb894}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.65;padding:0 20px 100px;-webkit-font-smoothing:antialiased;letter-spacing:.2px}
+  .wrap{max-width:1140px;margin:0 auto}
+  .hero{text-align:center;padding:96px 0 60px;border-bottom:1px solid var(--line);position:relative}
+  .hero::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:60px;height:1px;background:var(--gold)}
+  .hero .eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+  .hero h1{font-size:clamp(42px,9vw,88px);font-weight:100;letter-spacing:-2.5px;line-height:.98;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{color:var(--muted);font-size:15px;max-width:540px;margin:0 auto;font-weight:300}
+  .hero .author{margin-top:28px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  .hero .author a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px;transition:.2s}
+  .hero .author a:hover{border-bottom-color:var(--gold)}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:16px 0}
+  .nav-inner{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1140px;margin:0 auto}
+  .tab{padding:11px 20px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-size:12.5px;letter-spacing:.4px;transition:.2s;white-space:nowrap;font-family:inherit;font-weight:400}
+  .tab:hover{border-color:var(--line2);color:var(--gold)}
+  .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+  .panel{padding:58px 0 0}
+  .panel-hide{display:none}
+  .sec-head{margin-bottom:34px;text-align:center}
+  .sec-num{font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(26px,4vw,40px);font-weight:200;letter-spacing:-.6px}
+  .sec-head p{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:620px;margin-left:auto;margin-right:auto;font-weight:300}
+  .cats{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:36px 0 30px}
+  .cat{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);cursor:pointer;font-size:12.5px;color:var(--ink);transition:.18s;white-space:nowrap;font-family:inherit;letter-spacing:.3px}
+  .cat:hover{border-color:var(--line2);color:var(--gold)}
+  .cat.on{background:var(--bg3);border-color:var(--gold);color:var(--gold);font-weight:500}
+  .vhead{font-size:10.5px;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .varieties{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:40px}
+  .variety{padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.18s}
+  .variety:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .variety.on{border-color:var(--gold);background:var(--bg3)}
+  .variety .n{font-size:14px;font-weight:500;margin-bottom:2px}
+  .variety .o{font-size:11px;color:var(--muted)}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px;animation:fade .25s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .card-top h2{font-size:clamp(20px,3.2vw,28px);font-weight:300;letter-spacing:-.4px}
+  .badge{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--line2);padding:5px 12px;border-radius:999px;background:var(--bg3);font-weight:500}
+  .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:26px}
+  .param{padding:16px;background:var(--bg3);border-radius:11px;border:1px solid var(--line)}
+  .param .k{font-size:9.5px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);margin-bottom:6px}
+  .param .v{font-size:14px;font-weight:500}
+  .block{margin-bottom:22px}.block:last-child{margin-bottom:0}
+  .block h3{font-size:10.5px;text-transform:uppercase;letter-spacing:2.2px;color:var(--gold);margin-bottom:10px;font-weight:500}
+  .block p{color:#c4bfb5;font-size:14.5px;font-weight:300}
+  .taste{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .taste span{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--bg3);border:1px solid var(--line);color:#d8d3c9}
+  .steeps{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px;margin-top:12px}
+  .step{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:13px 8px;text-align:center;transition:.18s}
+  .step:hover{border-color:var(--line2)}
+  .step .sn{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .step .sv{font-size:15px;font-weight:500;color:var(--gold)}
+  .steeps-note{font-size:12px;color:var(--muted);margin-top:12px;font-style:italic;font-weight:300}
+  .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:20px}
+  .pair{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px 22px;transition:.2s}
+  .pair:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .pair .ico{font-size:22px;margin-bottom:14px;opacity:.9;color:var(--gold)}
+  .pair .name{font-size:15.5px;font-weight:500;margin-bottom:7px}
+  .pair .txt{font-size:13.5px;color:var(--muted);line-height:1.6;font-weight:300}
+  .note{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:18px}
+  .note h3{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500}
+  .note ul{list-style:none}
+  .note li{font-size:14px;color:#c4bfb5;padding:11px 0 11px 24px;border-bottom:1px solid var(--line);position:relative;font-weight:300}
+  .note li:last-child{border-bottom:none}
+  .note li::before{content:'';position:absolute;left:0;top:19px;width:6px;height:6px;border:1px solid var(--gold);border-radius:50%}
+  .note li b{color:var(--ink);font-weight:500}
+  .ph{text-align:center;color:var(--muted);padding:60px 20px;font-size:14px;border:1px dashed var(--line);border-radius:18px;font-weight:300}
+  footer{text-align:center;padding:70px 0 20px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px}
+  footer a:hover{border-bottom-color:var(--gold)}
+  @media(max-width:520px){body{padding:0 16px 70px}.hero{padding:70px 0 44px}.card{padding:24px}.panel{padding:44px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">чай · справочник · by pako</div>
+    <h1>Тишина<br><em>в чашке</em></h1>
+    <p>Сорта, проливы 1–10, с чем пить и что делать, пока чай остывает.</p>
+    <div class="author">by pako · <a href="https://t.me/durov_chiksa" target="_blank" rel="noopener">@durov_chiksa</a></div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="tab on" data-tab="tea">Сорта чая</button>
+      <button class="tab" data-tab="pair">С чем пить</button>
+      <button class="tab" data-tab="ritual">Во время церемонии</button>
+      <button class="tab" data-tab="basic">Памятка новичку</button>
+    </div>
+  </nav>
+
+  <div class="panel" id="panel-tea">
+    <div class="sec-head">
+      <div class="sec-num">01 — коллекция</div>
+      <h2>Сорта</h2>
+      <p>Выберите категорию, затем сорт. Для каждого — посуда, пропорция, температура и проливы 1–10.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="vhead" id="vhead"></div>
+    <div class="varieties" id="vars"></div>
+    <div id="card"></div>
+  </div>
+
+  <div class="panel panel-hide" id="panel-pair">
+    <div class="sec-head">
+      <div class="sec-num">02 — компания</div>
+      <h2>С чем пить</h2>
+      <p>Не перебивать вкус, а поддерживать.</p>
+    </div>
+    <div class="pairs">
+      <div class="pair"><div class="ico">◍</div><div class="name">Орехи</div><div class="txt">Миндаль, кешью, грецкий. Подходят к красному, улуну и пуэру.</div></div>
+      <div class="pair"><div class="ico">◌</div><div class="name">Сухофрукты</div><div class="txt">Курага, инжир, финики. Подчёркивают сладость тёмных чаёв.</div></div>
+      <div class="pair"><div class="ico">◎</div><div class="name">Тёмный шоколад</div><div class="txt">70%+. К красному и улуну — идеальная пара.</div></div>
+      <div class="pair"><div class="ico">◐</div><div class="name">Печенье</div><div class="txt">Простое, без крема. К зелёному и жасминовому.</div></div>
+      <div class="pair"><div class="ico">◑</div><div class="name">Мёд</div><div class="txt">Ложка к белому или красному. Не в кипяток.</div></div>
+      <div class="pair"><div class="ico">◒</div><div class="name">Вода</div><div class="txt">Стакан рядом. Между проливами — глоток.</div></div>
+    </div>
+    <div class="note">
+      <h3>Чего не делать</h3>
+      <ul>
+        <li><b>Не добавляйте сахар</b> в хороший чай.</li>
+        <li><b>Не пейте с тортом и конфетами</b> — сладкое убивает ноты.</li>
+        <li><b>Не ешьте острое</b> перед чаем.</li>
+        <li><b>Не заливайте кипятком</b> зелёный и белый.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel panel-hide" id="panel-ritual">
+    <div class="sec-head">
+      <div class="sec-num">03 — ритуал</div>
+      <h2>Во время церемонии</h2>
+      <p>Чай не требует антуража. Достаточно тишины и 20 минут.</p>
+    </div>
+    <div class="pairs">
+      <div class="pair"><div class="ico">◎</div><div class="name">Медитация</div><div class="txt">Смотрите на пар, слушайте звук наливания.</div></div>
+      <div class="pair"><div class="ico">◌</div><div class="name">Сериал или фильм</div><div class="txt">Медленный, атмосферный. Не боевик.</div></div>
+      <div class="pair"><div class="ico">◍</div><div class="name">Музыка</div><div class="txt">Lo-fi, ambient, классика без слов.</div></div>
+      <div class="pair"><div class="ico">◐</div><div class="name">Книга</div><div class="txt">Бумажная, не телефон.</div></div>
+      <div class="pair"><div class="ico">◑</div><div class="name">Дневник</div><div class="txt">Записывайте, что за чай, что почувствовали.</div></div>
+      <div class="pair"><div class="ico">◒</div><div class="name">Традиция</div><div class="txt">Один и тот же час, одна и та же чашка.</div></div>
+    </div>
+  </div>
+
+  <div class="panel panel-hide" id="panel-basic">
+    <div class="sec-head">
+      <div class="sec-num">04 — новичку</div>
+      <h2>Памятка новичку</h2>
+      <p>Всё, что нужно знать перед первой гайванью.</p>
+    </div>
+    <div class="pairs">
+      <div class="pair"><div class="ico">◎</div><div class="name">Место</div><div class="txt">Стол у окна или угол дивана. Без ноутбука с работой.</div></div>
+      <div class="pair"><div class="ico">◌</div><div class="name">Посуда</div><div class="txt">Гайвань или маленький чайник + чашка.</div></div>
+      <div class="pair"><div class="ico">◍</div><div class="name">Вода</div><div class="txt">Фильтрованная, мягкая. Кипяток остужают 1–3 минуты.</div></div>
+      <div class="pair"><div class="ico">◐</div><div class="name">Свет</div><div class="txt">Тёплый, приглушённый.</div></div>
+      <div class="pair"><div class="ico">◑</div><div class="name">Время</div><div class="txt">Вечер без спешки.</div></div>
+      <div class="pair"><div class="ico">◒</div><div class="name">Ритуал</div><div class="txt">Сполосни посуду, засыпь лист, вдохни пар.</div></div>
+    </div>
+    <div class="note">
+      <h3>Шпаргалка</h3>
+      <ul>
+        <li><b>Зелёный / белый / жёлтый</b> — 80–90 °C, 4–8 раз.</li>
+        <li><b>Красный / улун</b> — 90–100 °C, 6–10 проливов.</li>
+        <li><b>Пуэр / тёмный</b> — 100 °C, 8–15 проливов.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>by pako · <a href="https://t.me/durov_chiksa" target="_blank" rel="noopener">@durov_chiksa</a></footer>
+</div>
+
+<script>
+const D = {
+red:{label:'Красный',items:[
+{name:'Дянь Хун',origin:'Юньнань',vessel:'Гайвань/чайник',grams:'4–5 г/100 мл',temp:'90–95 °C',st:[5,7,9,12,15,18,22,28,35,45],taste:['мёд','чернослив','корка хлеба'],desc:'Классика юньнаньских красных.'},
+{name:'Дянь Хун Мао Фэн',origin:'Юньнань',vessel:'Гайвань',grams:'4 г/100 мл',temp:'90 °C',st:[6,8,10,13,16,20,25,32,40,50],taste:['мёд','цветы','ворс'],desc:'Ворсистые почки и нежные листья.'},
+{name:'Дянь Хун Цзинь Хао',origin:'Юньнань',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'90–95 °C',st:[6,8,10,13,16,20,25,32,40,50],taste:['шоколад','мёд'],desc:'«Золотой пух».'},
+{name:'Дянь Хун Цзинь Ло',origin:'Юньнань',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'90–95 °C',st:[7,9,12,15,18,22,28,35,45,55],taste:['курага','орехи'],desc:'«Золотые спирали».'},
+{name:'Дянь Хун Цзинь Я',origin:'Юньнань',vessel:'Гайвань',grams:'4 г/100 мл',temp:'85–90 °C',st:[5,7,9,12,15,18,22,28,35,45],taste:['какао','цветы'],desc:'«Золотые почки».'},
+{name:'Дянь Хун Гу Шу',origin:'Юньнань',vessel:'Гайвань/глина',grams:'5–6 г/100 мл',temp:'95–100 °C',st:[7,9,12,15,18,22,28,35,45,55],taste:['древесина','ягоды'],desc:'Со старых деревьев.'},
+{name:'Цзинь Цзюнь Мэй',origin:'Уишань',vessel:'Гайвань',grams:'3–4 г/100 мл',temp:'85–90 °C',st:[8,10,12,15,18,22,28,35,45,60],taste:['мёд','шоколад'],desc:'«Золотые брови».'},
+{name:'Инь Цзюнь Мэй',origin:'Фуцзянь',vessel:'Гайвань',grams:'4 г/100 мл',temp:'85–90 °C',st:[8,10,12,15,18,22,28,35,45,60],taste:['фрукты','мёд'],desc:'«Серебряные брови».'},
+{name:'Чжэн Шань Сяо Чжун',origin:'Уишань',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'95–100 °C',st:[6,8,10,13,16,20,25,32,40,50],taste:['дым','чернослив'],desc:'Лапсанг Сушонг.'},
+{name:'Кимун',origin:'Аньхой',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'90–95 °C',st:[6,8,10,13,16,20,25,32,40,50],taste:['вино','фрукты'],desc:'Аньхойский красный.'},
+{name:'Ин Хун №9',origin:'Гуандун',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'90–95 °C',st:[7,9,11,14,17,21,26,33,42,52],taste:['карамель'],desc:'Культовый сорт.'},
+{name:'Хун Би Ло',origin:'Юньнань',vessel:'Гайвань',grams:'4 г/100 мл',temp:'90 °C',st:[6,8,10,13,16,20,25,32,40,50],taste:['ягоды','мёд'],desc:'«Красные спирали».'},
+{name:'Личжи Хун Ча',origin:'Китай',vessel:'Гайвань',grams:'4 г/100 мл',temp:'90 °C',st:[8,10,12,15,18,22,28,35,45,60],taste:['личи'],desc:'С ароматом личи.'},
+{name:'Мэй Гуй Хун Ча',origin:'Китай',vessel:'Гайвань',grams:'4 г/100 мл',temp:'90 °C',st:[8,10,12,15,18,22,28,35,45,60],taste:['роза'],desc:'С лепестками розы.'}
+]},
+green:{label:'Зелёный',items:[
+{name:'Хуаншань Мао Фэн',origin:'Аньхой',vessel:'Стекло',grams:'3 г/100 мл',temp:'80–85 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['абрикос'],desc:'Эталонный Мао Фэн.'},
+{name:'Сиху Лунцзин',origin:'Ханчжоу',vessel:'Стекло',grams:'3 г/100 мл',temp:'80–85 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['семечки','каштан'],desc:'Самый знаменитый.'},
+{name:'Дунтин Би Ло Чунь',origin:'Сучжоу',vessel:'Стекло',grams:'3 г/100 мл',temp:'75–80 °C',st:[30,40,50,60,70,80,90,105,120,140],taste:['фрукты'],desc:'«Изумрудные спирали».'},
+{name:'Тайпин Хоукуй',origin:'Аньхой',vessel:'Стекло',grams:'3–4 г/100 мл',temp:'80–85 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['орхидея'],desc:'Плоские листья.'},
+{name:'Аньцзи Бай Ча',origin:'Аньцзи',vessel:'Гайвань',grams:'4 г/100 мл',temp:'80–85 °C',st:[15,18,20,25,30,35,40,50,60,75],taste:['сливочность'],desc:'Белые листья.'},
+{name:'Лушань Юнь У',origin:'Цзянси',vessel:'Стекло',grams:'3 г/100 мл',temp:'80–85 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['мягкость'],desc:'«Облачный туман».'},
+{name:'Ганпаудер',origin:'Китай',vessel:'Гайвань',grams:'3–4 г/100 мл',temp:'80 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['терпкость'],desc:'«Жемчужина».'},
+{name:'Моли Хуа Ча',origin:'Фуцзянь',vessel:'Гайвань',grams:'3 г/100 мл',temp:'80–85 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['жасмин'],desc:'Жасминовый.'}
+]},
+white:{label:'Белый',items:[
+{name:'Бай Хао Инь Чжэнь',origin:'Фуцзянь',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'85–90 °C',st:[20,25,30,35,40,45,55,65,80,100],taste:['дыня'],desc:'«Серебряные иглы».'},
+{name:'Бай Му Дань',origin:'Фуцзянь',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'85–90 °C',st:[15,18,22,26,30,35,40,50,60,75],taste:['мёд','яблоко'],desc:'«Белый пион».'},
+{name:'Шоу Мэй',origin:'Фуцзянь',vessel:'Чайник',grams:'5–6 г/100 мл',temp:'90–95 °C',st:[15,18,22,26,30,35,40,50,60,75],taste:['сухофрукты'],desc:'«Брови долголетия».'},
+{name:'Лао Бай Ча',origin:'Фуцзянь',vessel:'Гайвань',grams:'5–6 г/100 мл',temp:'95–100 °C',st:[20,25,30,35,40,45,55,65,80,100],taste:['мёд','травы'],desc:'Старый белый.'},
+{name:'Фудин Бай Ча',origin:'Фудин',vessel:'Гайвань',grams:'4 г/100 мл',temp:'85–90 °C',st:[15,20,25,30,35,40,50,60,75,90],taste:['травы','мёд'],desc:'Классический белый из Фудина.'}
+]},
+yellow:{label:'Жёлтый',items:[
+{name:'Цзюньшань Инь Чжэнь',origin:'Хунань',vessel:'Стекло',grams:'3 г/100 мл',temp:'75–80 °C',st:[120,140,160,180,200,220,240,270,300,340],taste:['цветы'],desc:'«Серебряные иглы».'},
+{name:'Хошань Хуан Я',origin:'Аньхой',vessel:'Гайвань',grams:'3–4 г/100 мл',temp:'80–85 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['каштаны'],desc:'«Жёлтые почки».'},
+{name:'Мэндин Хуан Я',origin:'Сычуань',vessel:'Гайвань',grams:'3–4 г/100 мл',temp:'80–85 °C',st:[60,70,80,90,100,110,120,135,150,170],taste:['кукуруза'],desc:'Сладкий почечный.'}
+]},
+oolong:{label:'Улун',items:[
+{name:'Те Гуань Инь',origin:'Аньси',vessel:'Гайвань',grams:'5–7 г/100 мл',temp:'90–95 °C',st:[15,18,20,25,30,35,40,50,60,80],taste:['сирень'],desc:'«Железная Бодхисаттва».'},
+{name:'Да Хун Пао',origin:'Уишань',vessel:'Гайвань',grams:'6–8 г/100 мл',temp:'95–100 °C',st:[10,12,15,18,22,28,35,45,55,70],taste:['орехи'],desc:'«Большой Халат».'},
+{name:'Жоу Гуй',origin:'Уишань',vessel:'Гайвань',grams:'5–6 г/100 мл',temp:'95–100 °C',st:[10,12,15,18,22,28,35,45,55,70],taste:['корица'],desc:'Утёсный улун.'},
+{name:'Шуй Сянь (Уи)',origin:'Уишань',vessel:'Гайвань',grams:'5–6 г/100 мл',temp:'95–100 °C',st:[10,12,15,18,22,28,35,45,55,70],taste:['древесина'],desc:'«Нарцисс».'},
+{name:'Ми Лань Сян',origin:'Чаочжоу',vessel:'Гайвань',grams:'5 г/100 мл',temp:'95 °C',st:[10,12,15,18,22,28,35,45,55,70],taste:['орхидея'],desc:'Дань цун.'},
+{name:'Я Ши Сян',origin:'Чаочжоу',vessel:'Гайвань',grams:'5 г/100 мл',temp:'95 °C',st:[10,12,15,18,22,28,35,45,55,70],taste:['жимолость'],desc:'Дань цун.'}
+]},
+puer:{label:'Пуэр/Тёмный',items:[
+{name:'Шу Пуэр',origin:'Юньнань',vessel:'Гайвань',grams:'5–7 г/100 мл',temp:'100 °C',st:[10,12,15,18,22,28,35,45,60,80],taste:['кора','орехи'],desc:'Ускоренная ферментация.'},
+{name:'Шэн Пуэр',origin:'Юньнань',vessel:'Гайвань',grams:'5–6 г/100 мл',temp:'95–100 °C',st:[10,12,15,18,22,28,35,45,60,80],taste:['фрукты'],desc:'Естественное старение.'},
+{name:'Гун Тин',origin:'Юньнань',vessel:'Гайвань',grams:'5 г/100 мл',temp:'100 °C',st:[10,12,15,18,22,28,35,45,60,80],taste:['сливки'],desc:'Дворцовый.'},
+{name:'Лао Ча Тоу',origin:'Юньнань',vessel:'Гайвань',grams:'5–6 г/100 мл',temp:'100 °C',st:[15,18,20,25,30,35,40,50,60,80],taste:['густой'],desc:'Чайные головы.'},
+{name:'Гу Шу Пуэр',origin:'Юньнань',vessel:'Гайвань',grams:'6–7 г/100 мл',temp:'100 °C',st:[10,12,15,18,22,28,35,45,60,80],taste:['глубина'],desc:'Со старых деревьев.'},
+{name:'Фу Чжуань Ча (Тигренок)',origin:'Хунань',vessel:'Чайник',grams:'5–6 г/100 мл',temp:'100 °C',st:[15,18,20,25,30,35,40,50,60,80],taste:['пряности','цветы'],desc:'Кирпичный тёмный чай с «золотой плесенью».'}
+]},
+taiwan:{label:'Тайвань',items:[
+{name:'Дун Дин',origin:'Тайвань',vessel:'Гайвань',grams:'5 г/100 мл',temp:'90–95 °C',st:[20,25,30,35,40,45,55,65,80,100],taste:['сливки'],desc:'Улун.'},
+{name:'Габа Формоза',origin:'Тайвань',vessel:'Гайвань',grams:'5–6 г/100 мл',temp:'90–95 °C',st:[20,25,30,35,40,45,55,65,80,100],taste:['сухофрукты'],desc:'Улун с ГАМК.'},
+{name:'Алишань',origin:'Тайвань',vessel:'Гайвань',grams:'5 г/100 мл',temp:'90–95 °C',st:[20,25,30,35,40,45,55,65,80,100],taste:['орхидея'],desc:'Высокогорный.'},
+{name:'Дун Фан Мэй Жэнь',origin:'Тайвань',vessel:'Гайвань',grams:'5 г/100 мл',temp:'85–90 °C',st:[20,25,30,35,40,45,55,65,80,100],taste:['мёд'],desc:'«Восточная красавица».'}
+]},
+vietnam:{label:'Вьетнам',items:[
+{name:'Лотосовый чай',origin:'Вьетнам',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'75–80 °C',st:[120,140,160,180,200,220,240,270,300,340],taste:['лотос'],desc:'Зелёный с лотосом.'},
+{name:'Красный Шан Тует',origin:'Хазянг',vessel:'Гайвань',grams:'4–5 г/100 мл',temp:'95–100 °C',st:[6,8,10,13,16,20,25,32,40,50],taste:['солод'],desc:'С диких деревьев.'},
+{name:'Вьетнамский Габа',origin:'Вьетнам',vessel:'Гайвань',grams:'5 г/100 мл',temp:'90 °C',st:[20,25,30,35,40,45,55,65,80,100],taste:['карамель'],desc:'ГАМК-улун.'}
+]},
+ivan:{label:'Иван-чай',items:[
+{name:'Классический листовой',origin:'Россия',vessel:'Чайник',grams:'1.5–2 г/100 мл',temp:'90–95 °C',st:[180,200,220,240,260,280,300,330,360,400],taste:['курага'],desc:'Ферментированный кипрей.'},
+{name:'Гранулированный',origin:'Россия',vessel:'Чайник',grams:'1–1.5 г/100 мл',temp:'95–100 °C',st:[180,200,220,240,260,280,300,330,360,400],taste:['терпкость'],desc:'Тёмный.'},
+{name:'С таволгой',origin:'Россия',vessel:'Чайник',grams:'1.5 г/100 мл',temp:'90–95 °C',st:[180,200,220,240,260,280,300,330,360,400],taste:['таволга'],desc:'Купаж с лабазником.'}
+]}
+};
+
+let curCat=null, curIdx=null;
+let timerInterval=null, currentSteep=0, currentSteepsArray=[];
+
+const catsEl=document.getElementById('cats'),vheadEl=document.getElementById('vhead'),varsEl=document.getElementById('vars'),cardEl=document.getElementById('card');
+
+function renderCats(){
+  catsEl.innerHTML='';
+  Object.keys(D).forEach(k=>{
+    const b=document.createElement('button');
+    b.className='cat'+(curCat===k?' on':'');
+    b.textContent=D[k].label;
+    b.onclick=()=>{ if(curCat===k)return; curCat=k; curIdx=null; renderCats(); renderVars(); cardEl.innerHTML='<div class="ph">Выберите сорт</div>'; };
+    catsEl.appendChild(b);
+  });
+}
+
+function renderVars(){
+  const c=D[curCat];
+  vheadEl.textContent=c.label+' — сорта';
+  varsEl.innerHTML='';
+  c.items.forEach((it,i)=>{
+    const d=document.createElement('div');
+    d.className='variety'+(curIdx===i?' on':'');
+    d.innerHTML=`<div class="n">${it.name}</div><div class="o">${it.origin}</div>`;
+    d.onclick=()=>{curIdx=i;renderVars();renderCard(it);};
+    varsEl.appendChild(d);
+  });
+}
+
+function fmt(s){
+  if(s>=60){ const m=Math.floor(s/60), r=s%60; return r ? `${m}:${r.toString().padStart(2,'0')}` : `${m}:00`; }
+  return s+' с';
+}
+
+function renderCard(it){
+  clearInterval(timerInterval); 
+  currentSteep=0; 
+  currentSteepsArray=it.st;
+  
+  const steps=it.st.map((v,i)=>`<div class="step"><div class="sn">${i+1} пролив</div><div class="sv">${fmt(v)}</div></div>`).join('');
+  
+  cardEl.innerHTML=`
+    <div class="card">
+      <div class="card-top"><h2>${it.name}</h2><span class="badge">${it.origin}</span></div>
+      <div class="params">
+        <div class="param"><div class="k">Посуда</div><div class="v">${it.vessel}</div></div>
+        <div class="param"><div class="k">Пропорция</div><div class="v">${it.grams}</div></div>
+        <div class="param"><div class="k">Температура</div><div class="v">${it.temp}</div></div>
+      </div>
+      <div class="block"><h3>Вкус</h3><div class="taste">${it.taste.map(t=>`<span>${t}</span>`).join('')}</div></div>
+      <div class="block"><h3>О чае</h3><p>${it.desc}</p></div>
+      <div class="block">
+        <h3>Проливы 1–10</h3>
+        <div class="steeps">${steps}</div>
+        <div class="steeps-note">Время от залива до слива. Горчит — короче, пусто — дольше.</div>
+        
+        <div style="margin-top: 20px;">
+          <button id="timerBtn" onclick="startTimer(${it.st[0]})" style="background:var(--gold);color:var(--bg);border:none;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;width:100%;font-family:inherit;transition:0.2s;">
+            ▶ Запустить таймер (Пролив 1)
+          </button>
+          <div id="timerDisplay" style="display:none; text-align:center; font-size:36px; font-weight:200; margin-top:15px; color:var(--gold); letter-spacing:2px;">00:00</div>
+        </div>
+      </div>
+    </div>`;
+  cardEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function startTimer(seconds) {
+  clearInterval(timerInterval);
+  const btn = document.getElementById('timerBtn');
+  const display = document.getElementById('timerDisplay');
+  
+  if(!btn || !display) return;
+
+  let timeLeft = seconds;
+  display.style.display = 'block';
+  display.style.color = 'var(--gold)';
+  btn.style.background = '#333';
+  btn.style.color = '#ccc';
+  
+  function updateDisplay() {
+    let m = Math.floor(timeLeft / 60);
+    let s = timeLeft % 60;
+    display.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
+  
+  updateDisplay();
+  btn.innerText = `⏳ Пролив ${currentSteep + 1}...`;
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    if (timeLeft < 0) {
+      clearInterval(timerInterval);
+      display.innerText = 'ВРЕМЯ ВЫШЛО!';
+      display.style.color = '#ff6b6b';
+      btn.style.background = 'var(--gold)';
+      btn.style.color = 'var(--bg)';
+      
+      if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 300]);
+      let beep = new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
+      beep.play().catch(e => console.log('Звук заблокирован'));
+
+      currentSteep++;
+      if (currentSteep < currentSteepsArray.length) {
+        btn.innerText = `▶ Пролив ${currentSteep + 1} (${currentSteepsArray[currentSteep]}с)`;
+        btn.onclick = () => startTimer(currentSteepsArray[currentSteep]);
+      } else {
+        btn.innerText = 'Все проливы завершены ☕';
+        btn.onclick = null;
+        btn.style.cursor = 'default';
+      }
+      return;
+    }
+    updateDisplay();
+  }, 1000);
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    ['tea','pair','ritual','basic'].forEach(k=>{
+      document.getElementById('panel-'+k).classList.toggle('panel-hide', k!==t.dataset.tab);
+    });
+  };
+});
+
+renderCats();
+cardEl.innerHTML='<div class="ph">Выберите категорию, затем сорт</div>';
+</script>
+</body>
+</html>
